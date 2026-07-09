@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kryształ Kłodawski – Sól Kamienna Jodowana Jodkiem Potasu</title>
+    <meta name="description" content="Sól kłodawska kamienna spożywcza, jodowana naturalnym jodkiem potasu (nie jodanem!), bez antyzbrylacza. Polski produkt z Kopalni Soli Kłodawa S.A.">
+    <script>
+        // Diagnostyka błędów na żywo
+        window.onerror = function(message, source, lineno, colno, error) {
+            const errDiv = document.createElement('div');
+            errDiv.style.position = 'fixed';
+            errDiv.style.top = '0';
+            errDiv.style.left = '0';
+            errDiv.style.width = '100%';
+            errDiv.style.backgroundColor = '#ff4444';
+            errDiv.style.color = '#fff';
+            errDiv.style.padding = '15px';
+            errDiv.style.zIndex = '99999';
+            errDiv.style.fontFamily = 'monospace';
+            errDiv.style.fontSize = '12px';
+            errDiv.innerHTML = '<strong>Błąd JS:</strong> ' + message + ' <br>Plik: ' + source + ' (linia ' + lineno + ')';
+            document.body.appendChild(errDiv);
+            return false;
+        };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Nagłówek -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg class="logo-svg" viewBox="0 0 24 24">
+                    <path d="M12 2L4 9l8 13 8-13-8-7zm0 3.32L17.15 9.8 12 18.17 6.85 9.8 12 5.32z"/>
+                </svg>
+                <span>Kryształ Kłodawski</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Strona Główna</a></li>
+                    <li><a href="#health" class="nav-link">Dlaczego Jodek?</a></li>
+                    <li><a href="#product" class="nav-link">Nasz Produkt</a></li>
+                    <li>
+                        <button class="nav-cart-btn" id="navCartBtn" aria-label="Koszyk">
+                            <svg class="cart-icon-svg" viewBox="0 0 24 24">
+                                <path d="M17.21 9l-4.38-6.56c-.18-.27-.51-.44-.83-.44-.32 0-.65.17-.83.44L6.79 9H2c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2v-9c0-1.1-.9-2-2-2h-4.79zM9 9l3-4.5L15 9H9zm13 11H2v-9h20v9zm-10-2c-1.66 0-3-1.34-3-3h2c0 .55.45 1 1 1s1-.45 1-1h2c0 1.66-1.34 3-3 3z"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">Jodek Potasu (KI) · Bez Antyzbrylacza · DO KUCHNI</span>
+                <h1>Polska Sól Kamienna <span>Najwyższej Jakości</span></h1>
+                <p class="hero-descr">
+                    Sól kłodawska jodowana jodkiem potasu, bez antyzbrylacza. Wydobywana w Kopalni Soli „Kłodawa" S.A. Wolna od mikroplastików i chemicznych dodatków.
+                </p>
+                <div class="hero-actions">
+                    <a href="#product" class="btn btn-primary">Kup Teraz</a>
+                    <a href="#health" class="btn btn-secondary">Dlaczego Jodek?</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-container">
+                    <img src="assets/salt.jpg" alt="Sól kłodawska jodowana jodkiem potasu">
+                    <div class="hero-image-badge">
+                        <span class="badge-title">Kopalnia Soli Kłodawa S.A.</span>
+                        <span class="badge-val">100% Polski Produkt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cechy -->
+    <section class="features">
+        <div class="section-header">
+            <span class="section-subtitle">Co nas wyróżnia</span>
+            <h2 class="section-title">Czysta sól, bez kompromisów</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>Zero mikroplastiku</h3>
+                <p>Nasza sól powstała setki milionów lat temu, na długo przed epoką zanieczyszczeń. Jest całkowicie wolna od mikroplastiku obecnego w nowoczesnej soli morskiej.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚫</span>
+                <h3>Bez antyzbrylacza (E536)</h3>
+                <p>Nie dodajemy żelazocyjanku potasu (E536) ani żadnych innych substancji chemicznych. Czysty minerał, nic więcej.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">✅</span>
+                <h3>Jodek, nie jodan potasu</h3>
+                <p>Stosujemy jodek potasu (KI) – bezpieczniejszą i lepiej przyswajalną formę jodu niż syntetyczny jodan potasu (KIO₃) obecny w masowej soli.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Zdrowotna -->
+    <section class="health-focus" id="health">
+        <div class="health-container">
+            <div class="health-visual">
+                <!-- SVG kryształ soli zamiast emoji -->
+                <svg class="health-visual-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L4 9l8 13 8-13-8-7zm0 3.32L17.15 9.8 12 18.17 6.85 9.8 12 5.32z"/>
+                </svg>
+                <h3 class="health-visual-title">Jodek Potasu (KI)</h3>
+                <p style="color: #A09890; font-size: 0.9rem; max-width: 300px; margin: 0 auto 1.2rem;">Forma jodu, którą Twój organizm najłatwiej przyswaja i wykorzystuje.</p>
+                <div class="health-visual-formula">KI vs KIO₃</div>
+            </div>
+            <div class="health-content">
+                <span class="section-subtitle" style="color: var(--accent-pink);">Ważna różnica</span>
+                <h2>Jodek potasu <span>vs jodan potasu</span></h2>
+                <p class="health-text">
+                    Większość tanich soli w sklepach jest jodowana <strong>jodanem potasu (KIO₃)</strong> – utlenionym związkiem chemicznym. Nasz produkt zawiera <strong>jodek potasu (KI)</strong> – biologicznie aktywną formę jodu, bezpośrednio wchłanianą przez tarczycę. To ten sam związek, który lekarze stosują w profilaktyce jodowej.
+                </p>
+                
+                <div class="health-facts">
+                    <div class="fact-item">
+                        <span class="fact-icon">🩺</span>
+                        <div>
+                            <h4>Wsparcie tarczycy</h4>
+                            <p>Jodek potasu to budulec hormonów T3 i T4. Wspiera prawidłową pracę tarczycy.</p>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-icon">⚡</span>
+                        <div>
+                            <h4>Lepszy metabolizm</h4>
+                            <p>Uzupełnienie jodu poprawia przemianę energetyczną organizmu i koncentrację.</p>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <span class="fact-icon">🍃</span>
+                        <div>
+                            <h4>Naturalne mikroelementy</h4>
+                            <p>Sól kamienna z Kłodawy zawiera śladowe ilości magnezu, wapnia, potasu i żelaza.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produkt -->
+    <section class="product-showcase" id="product">
+        <div class="section-header">
+            <span class="section-subtitle">Kategoria: DO KUCHNI</span>
+            <h2 class="section-title">Nasz Produkt</h2>
+        </div>
+        <div class="product-detail-container">
+            <div class="product-gallery">
+                <div class="product-image-main-wrapper">
+                    <button type="button" class="gallery-nav-btn prev" id="galleryPrevBtn" aria-label="Poprzednie zdjęcie">&#10094;</button>
+                    <div class="product-image-main">
+                        <img id="mainProductImage" src="assets/salt.jpg" alt="Sól Kłodawska Kryształ Kłodawski">
+                    </div>
+                    <button type="button" class="gallery-nav-btn next" id="galleryNextBtn" aria-label="Następne zdjęcie">&#10095;</button>
+                </div>
+                <div class="product-gallery-thumbnails">
+                    <img class="thumbnail active" src="assets/salt.jpg" alt="Zdjęcie 1" onclick="updateGalleryImage(0)">
+                    <img class="thumbnail" src="assets/salt2.png" alt="Zdjęcie 2" onclick="updateGalleryImage(1)">
+                    <img class="thumbnail" src="assets/jodek_3-600x600.png" alt="Zdjęcie 3" onclick="updateGalleryImage(2)">
+                    <img class="thumbnail" src="assets/Gemini_Generated_Image_uqz2z5uqz2z5uqz2.png" alt="Zdjęcie 4" onclick="updateGalleryImage(3)">
+                </div>
+            </div>
+            <div class="product-meta">
+                <span class="product-tag">Sól Spożywcza · Jodek Potasu · Bez E536</span>
+                <h3 class="product-title" id="productTitle">Sól kłodawska | kamienna spożywcza – jodowana jodkiem potasu, bez antyzbrylacza</h3>
+                
+                <div class="product-rating">
+                    <div class="stars">★★★★★</div>
+                    <span class="rating-text">(214 opinii)</span>
+                </div>
+                
+                <div class="product-price-box">
+                    <span class="price-current" id="productPrice">24,99 zł</span>
+                    <span class="price-unit" id="productUnit">/ 1kg</span>
+                </div>
+                
+                <p class="product-description-short" id="productDescription">
+                    Kłodawska sól kamienna jodowana jodkiem potasu bez antyzbrylacza to polski produkt, wydobywany w sercu Kopalni Soli „Kłodawa" S.A. Bogata w naturalne minerały i wolna od mikroplastików. Idealna dla osób dbających o zdrowie i naturalny smak potraw.
+                </p>
+
+                <div class="potassium-explanation">
+                    <strong>Dlaczego jodek, a nie jodan?</strong>
+                    Jodan potasu (KIO₃) stosowany w masowej produkcji soli jest silnym utleniaczem. Jodek potasu (KI) to bezpieczna, naturalna forma jodu – ta sama, którą lekarze przepisują w tabletkach jodowych.
+                </div>
+
+                <!-- Opcje -->
+                <div class="product-options-container">
+                    <div class="product-option-group">
+                        <label for="productPack">Wybierz ilość</label>
+                        <div class="custom-select-wrapper">
+                            <select id="productPack" class="form-control-select">
+                                <option value="1kg" selected>1kg – 24,99 zł</option>
+                                <option value="3kg">3kg – 69,97 zł (oszczędzasz 5 zł)</option>
+                                <option value="5kg">5kg – 109,95 zł (oszczędzasz 15 zł)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="purchase-area">
+                    <div class="qty-selector">
+                        <button type="button" class="qty-btn minus" id="qtyMinus" aria-label="Zmniejsz">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" id="productQty">
+                        <button type="button" class="qty-btn plus" id="qtyPlus" aria-label="Zwiększ">+</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">
+                        Dodaj do Koszyka
+                    </button>
+                    <button type="button" class="btn btn-dark" id="buyNowBtn">
+                        Kup Teraz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opinie -->
+    <section class="features" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <span class="section-subtitle">Opinie Klientów</span>
+            <h2 class="section-title">Co mówią kupujący?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" style="padding: 2rem 1.5rem;">
+                <div class="stars" style="margin-bottom: 0.8rem;">★★★★★</div>
+                <p style="font-style: italic; margin-bottom: 0.8rem; font-size: 0.9rem;">
+                    "W końcu sól bez antyzbrylacza! Używam jej do kiszenia ogórków i kapusty – fermentacja przebiega idealnie, bez żadnej chemii."
+                </p>
+                <strong style="color: var(--bg-dark); font-size: 0.85rem;">Grażyna P., Sandomierz</strong>
+            </div>
+            <div class="feature-card" style="padding: 2rem 1.5rem;">
+                <div class="stars" style="margin-bottom: 0.8rem;">★★★★★</div>
+                <p style="font-style: italic; margin-bottom: 0.8rem; font-size: 0.9rem;">
+                    "Jako dietetyk zwracam uwagę na formę jodu. Tu jest jodek potasu – bezpieczniejszy i lepiej wchłaniany niż jodan. Polecam pacjentom z Hashimoto."
+                </p>
+                <strong style="color: var(--bg-dark); font-size: 0.85rem;">Dr Michał K., dietetyk kliniczny</strong>
+            </div>
+            <div class="feature-card" style="padding: 2rem 1.5rem;">
+                <div class="stars" style="margin-bottom: 0.8rem;">★★★★★</div>
+                <p style="font-style: italic; margin-bottom: 0.8rem; font-size: 0.9rem;">
+                    "Czysty, głęboki smak soli bez posmaku chemii. Kupuję zestawy 5kg – opłaca się i starcza na długo."
+                </p>
+                <strong style="color: var(--bg-dark); font-size: 0.85rem;">Robert S., Gdynia</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Koszyk Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Twój Koszyk</h3>
+            <button class="cart-close-btn" id="cartCloseBtn" aria-label="Zamknij koszyk">&times;</button>
+        </div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-totals">
+                <span>Razem:</span>
+                <span id="cartTotalsVal">0,00 zł</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" id="cartCheckoutBtn" style="width: 100%; text-align: center;">
+                Przejdź do Płatności
+            </a>
+        </div>
+    </div>
+
+    <!-- Stopka -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Kryształ Kłodawski</h3>
+                <p>Polska sól kamienna najwyższej jakości. Jodowana jodkiem potasu, bez antyzbrylacza.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Facebook">FB</a>
+                    <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Nawigacja</h4>
+                <ul>
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="#health">Dlaczego Jodek?</a></li>
+                    <li><a href="#product">Kup Sól</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li>Email: kontakt@krysztalklodawski.pl</li>
+                    <li>Telefon: +48 987 654 321</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span class="admin-secret-trigger" onclick="window.location.href='admin.html'">2026</span> Kryształ Kłodawski. Wszystkie prawa zastrzeżone.</p>
+            <p>Projekt strony: Antigravity AI</p>
+        </div>
+    </footer>
+
+    <script src="cart.js?v=4"></script>
+    <script>
+        // Scroll header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+
+
+        // Galeria zdjęć produktu
+        const productImages = [
+            "assets/salt.jpg",
+            "assets/salt2.png",
+            "assets/jodek_3-600x600.png",
+            "assets/Gemini_Generated_Image_uqz2z5uqz2z5uqz2.png"
+        ];
+        let currentImageIndex = 0;
+
+        function updateGalleryImage(index) {
+            currentImageIndex = index;
+            const mainImg = document.getElementById('mainProductImage');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            if (mainImg) {
+                mainImg.style.opacity = 0.4;
+                setTimeout(() => {
+                    mainImg.src = productImages[currentImageIndex];
+                    mainImg.style.opacity = 1;
+                }, 100);
+            }
+            
+            thumbnails.forEach((thumb, i) => {
+                if (i === index) thumb.classList.add('active');
+                else thumb.classList.remove('active');
+            });
+        }
+        window.updateGalleryImage = updateGalleryImage; // eksport do zakresu globalnego dla onclick
+
+        // Przyciski zakupu - podpięcie przez addEventListener (bez onclick)
+        document.addEventListener('DOMContentLoaded', () => {
+            // Obsługa strzałek galerii
+            const prevBtn = document.getElementById('galleryPrevBtn');
+            const nextBtn = document.getElementById('galleryNextBtn');
+            
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    let newIndex = currentImageIndex - 1;
+                    if (newIndex < 0) newIndex = productImages.length - 1;
+                    updateGalleryImage(newIndex);
+                });
+            }
+            
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    let newIndex = currentImageIndex + 1;
+                    if (newIndex >= productImages.length) newIndex = 0;
+                    updateGalleryImage(newIndex);
+                });
+            }
+
+            const addBtn = document.getElementById('addToCartBtn');
+            const buyBtn = document.getElementById('buyNowBtn');
+            const qtyMinusBtn = document.getElementById('qtyMinus');
+            const qtyPlusBtn = document.getElementById('qtyPlus');
+            const qtyInput = document.getElementById('productQty');
+
+            if (addBtn) {
+                addBtn.addEventListener('click', () => {
+                    const qty = document.getElementById('productQty').value;
+                    const pack = document.getElementById('productPack').value;
+                    addToCartWithOptions('sol-klodawska-jodowana', qty, pack);
+                });
+            }
+
+            if (buyBtn) {
+                buyBtn.addEventListener('click', () => {
+                    const qty = document.getElementById('productQty').value;
+                    const pack = document.getElementById('productPack').value;
+                    quickPurchaseWithOptions('sol-klodawska-jodowana', qty, pack);
+                });
+            }
+
+            // Qty buttons redundancy (also in cart.js, but belt-and-suspenders)
+            if (qtyMinusBtn && qtyInput) {
+                qtyMinusBtn.addEventListener('click', () => {
+                    let val = parseInt(qtyInput.value) || 1;
+                    if (val > 1) qtyInput.value = val - 1;
+                });
+            }
+            if (qtyPlusBtn && qtyInput) {
+                qtyPlusBtn.addEventListener('click', () => {
+                    let val = parseInt(qtyInput.value) || 1;
+                    qtyInput.value = val + 1;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

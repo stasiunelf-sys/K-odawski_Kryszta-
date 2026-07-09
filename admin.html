@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Menedżera | Kryształ Kłodawski</title>
+    <link rel="stylesheet" href="style.css">
+    <style>body { display: none; }</style>
+</head>
+<body>
+
+    <header class="header scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg class="logo-svg" viewBox="0 0 24 24">
+                    <path d="M12 2L4 9l8 13 8-13-8-7zm0 3.32L17.15 9.8 12 18.17 6.85 9.8 12 5.32z"/>
+                </svg>
+                <span>Kryształ Kłodawski – Admin</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Powrót do Sklepu</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-page">
+        <div class="admin-header">
+            <div class="admin-title-area">
+                <h1>Panel Zarządzania</h1>
+                <p>Zamówienia, statystyki i ustawienia produktu.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="generateMockOrders()">Dodaj Testowe Zamówienia</button>
+                <button class="btn btn-dark" onclick="clearAllData()" style="background-color: var(--accent-pink-dark); color: white; border: none;">Wyczyść Dane</button>
+            </div>
+        </div>
+
+        <!-- Statystyki -->
+        <section class="admin-stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <span class="stat-label">Przychód</span>
+                    <span class="stat-value" id="statsRevenue">0,00 zł</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <span class="stat-label">Zamówienia</span>
+                    <span class="stat-value" id="statsOrdersCount">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <span class="stat-label">Śr. Wartość Koszyka</span>
+                    <span class="stat-value" id="statsAOV">0,00 zł</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="admin-content-grid">
+            <!-- Zamówienia -->
+            <section class="admin-card">
+                <h2>Rejestr Zamówień</h2>
+                <div class="orders-table-wrapper">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Data</th>
+                                <th>Klient</th>
+                                <th>Produkty</th>
+                                <th>Suma</th>
+                                <th>Dostawa</th>
+                                <th>Status</th>
+                                <th>Akcje</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="noOrdersMessage" style="text-align: center; color: var(--text-secondary); padding: 3rem 0; display: none;">
+                    <p style="font-size: 1.1rem; font-weight: 500;">Brak zamówień.</p>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">Złóż zamówienie lub kliknij „Dodaj Testowe Zamówienia".</p>
+                </div>
+            </section>
+
+            <!-- Edycja produktu -->
+            <section class="admin-card">
+                <h2>Ustawienia Produktu</h2>
+                <form id="productEditForm" class="product-edit-form" onsubmit="saveProductSettings(event)">
+                    <div class="form-group">
+                        <label for="adminProdName">Nazwa</label>
+                        <input type="text" id="adminProdName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProdPrice">Cena bazowa (1kg, zł)</label>
+                        <input type="number" id="adminProdPrice" class="form-control" step="0.01" min="0.01" required>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-top: 4px;">Ceny 3kg i 5kg liczone automatycznie z rabatami.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProdUnit">Jednostka</label>
+                        <input type="text" id="adminProdUnit" class="form-control" required placeholder="np. torebka 1kg">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProdDescr">Opis</label>
+                        <textarea id="adminProdDescr" class="form-control" rows="6" required style="resize: vertical; font-family: var(--font-sans); line-height: 1.5;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Zapisz Zmiany</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="cart.js?v=4"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const password = prompt("Podaj hasło administratora (domyślne: admin123):");
+            if (password !== 'admin123') {
+                alert("Nieprawidłowe hasło.");
+                window.location.href = 'index.html';
+            } else {
+                document.body.style.display = 'block';
+                loadProductSettings();
+                renderOrdersTable();
+            }
+        });
+
+        function loadProductSettings() {
+            const product = JSON.parse(localStorage.getItem('klodawa_product_info')) || MAIN_PRODUCT;
+            document.getElementById('adminProdName').value = product.name;
+            document.getElementById('adminProdPrice').value = product.price;
+            document.getElementById('adminProdUnit').value = product.unit;
+            document.getElementById('adminProdDescr').value = product.description;
+        }
+
+        function saveProductSettings(event) {
+            event.preventDefault();
+            const updatedProduct = {
+                id: MAIN_PRODUCT.id,
+                name: document.getElementById('adminProdName').value,
+                price: parseFloat(document.getElementById('adminProdPrice').value),
+                unit: document.getElementById('adminProdUnit').value,
+                image: MAIN_PRODUCT.image,
+                description: document.getElementById('adminProdDescr').value,
+                category: MAIN_PRODUCT.category
+            };
+            localStorage.setItem('klodawa_product_info', JSON.stringify(updatedProduct));
+            MAIN_PRODUCT = updatedProduct;
+            showToast("Zapisano zmiany!");
+        }
+
+        function renderOrdersTable() {
+            const orders = JSON.parse(localStorage.getItem('klodawa_orders')) || [];
+            const tbody = document.getElementById('ordersTableBody');
+            const noOrdersMsg = document.getElementById('noOrdersMessage');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (orders.length === 0) {
+                noOrdersMsg.style.display = 'block';
+                updateStats(0, 0);
+                return;
+            }
+            noOrdersMsg.style.display = 'none';
+
+            let totalRevenue = 0;
+            orders.forEach((order, index) => {
+                const priceNum = parseFloat(order.total.replace(' zł', '').replace(',', '.')) || 0;
+                if (order.status === 'Opłacone' || order.status === 'Wysłane') totalRevenue += priceNum;
+                const statusClass = order.status === 'Opłacone' ? 'status-paid' : 'status-new';
+
+                tbody.innerHTML += `<tr>
+                    <td><strong>${order.id}</strong></td>
+                    <td style="font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap;">${order.date}</td>
+                    <td><strong>${order.customer}</strong><br><span style="font-size: 0.8rem; color: var(--text-secondary);">${order.email}</span></td>
+                    <td style="font-size: 0.85rem;">${order.items}</td>
+                    <td style="font-family: var(--font-serif); font-weight: 600; color: var(--accent-pink-dark); white-space: nowrap;">${order.total}</td>
+                    <td><span style="font-weight: 600; font-size: 0.85rem;">${order.delivery}</span><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${order.deliveryDetails.substring(0, 30)}...</span></td>
+                    <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+                    <td class="admin-actions">
+                        ${order.status === 'Opłacone' ? `<button class="admin-btn-action" onclick="updateOrderStatus(${index}, 'Wysłane')" style="color: #2E7D32;">✓ Wyślij</button>` : `<span style="font-size: 0.8rem; color: var(--text-secondary);">Wysłane</span>`}
+                        <button class="admin-btn-action" onclick="deleteOrder(${index})" style="color: var(--accent-pink-dark);">Usuń</button>
+                    </td>
+                </tr>`;
+            });
+            updateStats(orders.length, totalRevenue);
+        }
+
+        function updateOrderStatus(index, newStatus) {
+            const orders = JSON.parse(localStorage.getItem('klodawa_orders')) || [];
+            if (orders[index]) {
+                orders[index].status = newStatus;
+                localStorage.setItem('klodawa_orders', JSON.stringify(orders));
+                renderOrdersTable();
+                showToast("Status zaktualizowany!");
+            }
+        }
+
+        function deleteOrder(index) {
+            if (confirm("Usunąć zamówienie?")) {
+                const orders = JSON.parse(localStorage.getItem('klodawa_orders')) || [];
+                orders.splice(index, 1);
+                localStorage.setItem('klodawa_orders', JSON.stringify(orders));
+                renderOrdersTable();
+                showToast("Usunięto.");
+            }
+        }
+
+        function updateStats(ordersCount, revenue) {
+            document.getElementById('statsOrdersCount').textContent = ordersCount;
+            document.getElementById('statsRevenue').textContent = `${revenue.toFixed(2)} zł`;
+            const aov = ordersCount > 0 ? revenue / ordersCount : 0;
+            document.getElementById('statsAOV').textContent = `${aov.toFixed(2)} zł`;
+        }
+
+        function clearAllData() {
+            if (confirm("UWAGA: Usuniesz wszystkie dane (zamówienia, koszyk, ustawienia). Kontynuować?")) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+
+        function generateMockOrders() {
+            const mockOrders = [
+                { id: '#98301', date: '08.07.2026, 15:44', customer: 'Tomasz Nowak', email: 't.nowak@onet.pl', phone: '501 321 654', items: '1x Sól Kłodawska (3kg)', delivery: 'Paczkomat InPost', deliveryDetails: 'Paczkomat KLO05M', payment: 'BLIK', total: '69.97 zł', status: 'Opłacone' },
+                { id: '#10294', date: '07.07.2026, 11:20', customer: 'Elżbieta Zając', email: 'ela.zajac@gmail.com', phone: '602 876 543', items: '2x Sól Kłodawska (1kg)', delivery: 'Kurier', deliveryDetails: 'ul. Ogrodowa 12, 50-456 Wrocław', payment: 'Przelew', total: '67.98 zł', status: 'Wysłane' },
+                { id: '#44921', date: '06.07.2026, 19:05', customer: 'Marek Borkowski', email: 'mborkowski@wp.pl', phone: '790 123 456', items: '1x Sól Kłodawska (5kg)', delivery: 'Paczkomat InPost', deliveryDetails: 'Paczkomat WAW12P', payment: 'BLIK', total: '109.95 zł', status: 'Wysłane' }
+            ];
+            const orders = JSON.parse(localStorage.getItem('klodawa_orders')) || [];
+            localStorage.setItem('klodawa_orders', JSON.stringify([...mockOrders, ...orders]));
+            renderOrdersTable();
+            showToast("Dodano 3 testowe zamówienia!");
+        }
+    </script>
+</body>
+</html>
